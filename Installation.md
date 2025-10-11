@@ -1,6 +1,6 @@
 # Installation
 
-This guide covers all the ways to install the MCP Server for WinDBG.
+This guide covers all the ways to install the MCP Server for WinDbg.
 
 ## Prerequisites
 

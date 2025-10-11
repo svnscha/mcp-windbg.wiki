@@ -1,6 +1,6 @@
 # Getting Started
 
-Welcome! This guide will get you up and running with the MCP Server for WinDBG in just a few minutes.
+Welcome! This guide will get you up and running with the MCP Server for WinDbg in just a few minutes.
 
 ## Quick Start Checklist
 
@@ -64,7 +64,7 @@ Open Copilot Chat and try:
 ## What's Next?
 
 - **New to crash dump analysis?** → Check out [Usage Examples](Usage#examples)
-- **Want to understand all features?** → Read the [Tools Reference](Tools-Reference)
+- **Want to understand all features?** → Read the [Tools](Tools)
 - **Having issues?** → See [Troubleshooting](Troubleshooting)
 - **Want to customize installation?** → See [Installation Options](Installation)
 

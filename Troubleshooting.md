@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Common issues and solutions when using the MCP Server for WinDBG.
+Common issues and solutions when using the MCP Server for WinDbg.
 
 ## Installation Issues
 
@@ -315,11 +315,11 @@ Common issues and solutions when using the MCP Server for WinDBG.
 
 ### "Command not recognized"
 
-**Cause**: Invalid WinDBG command or syntax error
+**Cause**: Invalid WinDbg command or syntax error
 
 **Solution**:
-- Verify command syntax in WinDBG documentation
-- Test command manually in WinDBG
+- Verify command syntax in WinDbg documentation
+- Test command manually in WinDbg
 - Check for typos in command
 
 ## Diagnostic Tools

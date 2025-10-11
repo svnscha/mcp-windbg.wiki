@@ -1,6 +1,6 @@
 # Tools Reference
 
-Complete reference for all tools provided by the MCP Server for WinDBG.
+Complete reference for all tools provided by the MCP Server for WinDbg.
 
 ## Overview
 
@@ -13,7 +13,7 @@ The server provides six main tools for crash dump analysis and remote debugging:
 | [`close_windbg_dump`](#close_windbg_dump) | Cleanup dump sessions | Resource management |
 | [`open_windbg_remote`](#open_windbg_remote) | Connect to remote debugging | Live debugging sessions |
 | [`close_windbg_remote`](#close_windbg_remote) | Cleanup remote sessions | Resource management |
-| [`run_windbg_cmd`](#run_windbg_cmd) | Execute WinDBG commands | Custom analysis and investigation |
+| [`run_windbg_cmd`](#run_windbg_cmd) | Execute WinDbg commands | Custom analysis and investigation |
 
 ---
 
@@ -48,7 +48,7 @@ Returns a list of .dmp files with their paths and basic file information.
 
 ## open_windbg_dump
 
-Analyzes a Windows crash dump file using common WinDBG commands.
+Analyzes a Windows crash dump file using common WinDbg commands.
 
 ### Parameters
 
@@ -115,7 +115,7 @@ Close the crash dump session for C:\dumps\app.dmp
 
 ## open_windbg_remote
 
-Connects to a remote debugging session using WinDBG/CDB.
+Connects to a remote debugging session using WinDbg/CDB.
 
 ### Parameters
 
@@ -183,13 +183,13 @@ Close the remote debugging connection to tcp:Port=5005,Server=192.168.0.100
 
 ## run_windbg_cmd
 
-Executes a specific WinDBG command on either a loaded crash dump or active remote session.
+Executes a specific WinDbg command on either a loaded crash dump or active remote session.
 
 ### Parameters
 
 | Parameter | Type | Required | Description |
 |-----------|------|----------|-------------|
-| `command` | string | Yes | WinDBG command to execute |
+| `command` | string | Yes | WinDbg command to execute |
 | `dump_path` | string | No | Path to crash dump (use OR connection_string) |
 | `connection_string` | string | No | Remote connection string (use OR dump_path) |
 

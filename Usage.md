@@ -1,10 +1,10 @@
 # Usage
 
-This guide covers how to use the MCP Server for WinDBG with various clients and scenarios.
+This guide covers how to use the MCP Server for WinDbg with various clients and scenarios.
 
 ## Overview
 
-The MCP Server for WinDBG can be used with any MCP-compatible client. The most common and recommended setup is VS Code with GitHub Copilot.
+The MCP Server for WinDbg can be used with any MCP-compatible client. The most common and recommended setup is VS Code with GitHub Copilot.
 
 ## VS Code Integration
 
@@ -43,9 +43,9 @@ The MCP Server for WinDBG can be used with any MCP-compatible client. The most c
 
 Once configured, you should see the MCP server available in Copilot's interface:
 
-![VS Code Integration](../images/vscode-integration.png)
+![VS Code Integration](images/vscode-integration.png)
 
-The WinDBG analysis tools will appear in Copilot's available tools.
+The WinDbg analysis tools will appear in Copilot's available tools.
 
 ## Basic Usage Patterns
 
@@ -53,17 +53,17 @@ The WinDBG analysis tools will appear in Copilot's available tools.
 
 #### For Crash Dump Analysis
 ```
-@copilot Analyze the crash dump at C:\dumps\app.dmp
+Analyze the crash dump at C:\dumps\app.dmp
 ```
 
 #### For Remote Debugging
 ```
-@copilot Connect to the remote debugging session at tcp:Port=5005,Server=192.168.0.100
+Connect to the remote debugging session at tcp:Port=5005,Server=192.168.0.100
 ```
 
 #### For Directory Analysis
 ```
-@copilot List and analyze all crash dumps in C:\dumps\
+List and analyze all crash dumps in C:\dumps\
 ```
 
 ### Natural Language Queries
@@ -237,7 +237,7 @@ For detailed troubleshooting, see the [Troubleshooting Guide](Troubleshooting).
 
 ### Custom Debugger Commands
 
-You can execute any WinDBG command:
+You can execute any WinDbg command:
 
 ```
 Execute the command "!address -summary" and explain the memory layout
@@ -255,6 +255,6 @@ The server can be integrated into larger debugging workflows and scripts by conn
 
 ## Next Steps
 
-- **Learn about all available tools**: [Tools Reference](Tools-Reference)
+- **Learn about all available tools**: [Tools](Tools)
 - **Troubleshoot issues**: [Troubleshooting Guide](Troubleshooting)
 - **Advanced configuration**: [Installation Guide](Installation)
