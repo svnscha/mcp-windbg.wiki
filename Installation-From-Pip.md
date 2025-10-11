@@ -1,24 +1,20 @@
 # Installation from pip
 
-The easiest way to install for most users.
-
-## Step 1: Install the Package
+## Install
 
 ```bash
 pip install mcp-windbg
 ```
 
-## Step 2: Verify Installation
+## Verify
 
 ```bash
 python -m mcp_windbg --help
 ```
 
-You should see the help output with available command-line options.
+## VS Code Setup
 
-## Step 3: Set Up VS Code Integration
-
-Create a `.vscode/mcp.json` file in your workspace:
+Create `.vscode/mcp.json` in your workspace:
 
 ```json
 {
@@ -37,17 +33,12 @@ Create a `.vscode/mcp.json` file in your workspace:
 
 ## Troubleshooting
 
-### pip install fails
-- Ensure you have Python 3.10+ installed
-- Try upgrading pip: `python -m pip install --upgrade pip`
-- Use a virtual environment if you have permission issues
+**pip install fails:** Upgrade pip with `python -m pip install --upgrade pip`
 
-### Command not found
-- Make sure Python is in your PATH
-- Try using `python -m pip` instead of just `pip`
+**Command not found:** Ensure Python is in PATH
 
 ## Next Steps
 
-- [Configure your setup](Installation-Configuration)
-- [Test your installation](Getting-Started)
+- [Configuration Guide](Installation-Configuration)
+- [Getting Started](Getting-Started)  
 - [Troubleshooting](Troubleshooting)

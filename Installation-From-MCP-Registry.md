@@ -1,23 +1,15 @@
 # Installation from MCP Registry
 
-> **Note**: This method depends on your MCP client supporting registry installation.
-
-Some MCP-compatible tools can install servers directly from registries. This is a convenient method if your client supports it.
+For MCP clients that support registry installation.
 
 ## Supported Clients
 
-Check if your MCP client supports registry installation:
+- Claude Desktop 
+- Check your client's documentation for MCP registry support
 
-- **Claude Desktop**: Supports MCP registry installation
-- **Other MCP clients**: Check your client's documentation
+## Installation 
 
-## Installation Steps
-
-The exact steps depend on your MCP client. Common patterns include:
-
-### Via Client Configuration
-
-Some clients allow you to specify registry packages in their configuration:
+Add to your client configuration:
 
 ```json
 {
@@ -29,43 +21,11 @@ Some clients allow you to specify registry packages in their configuration:
 }
 ```
 
-### Via Client UI
+Or use your client's UI for registry installation.
 
-Some clients provide a graphical interface for installing MCP servers from registries.
+## Configuration
 
-## Registry Information
-
-- **Package Name**: `mcp-windbg`
-- **Registry**: Standard MCP registry
-- **Latest Version**: Check the [releases page](https://github.com/svnscha/mcp-windbg/releases)
-
-## Verification
-
-After installation through the registry:
-
-1. Restart your MCP client
-2. Check that the server appears in available servers
-3. Test basic functionality with a simple command
-
-## Troubleshooting
-
-### Registry installation fails
-- Ensure your client supports MCP registry installation
-- Check your internet connection
-- Verify the package name is correct: `mcp-windbg`
-
-### Server not appearing
-- Restart your MCP client completely
-- Check client logs for error messages
-- Try manual installation as fallback
-
-## Manual Configuration
-
-Even when installed via registry, you may need to configure:
-
-### Symbol Path
-
-Most registry installations will need symbol path configuration:
+You may need to configure symbol paths:
 
 ```json
 {
@@ -75,8 +35,20 @@ Most registry installations will need symbol path configuration:
 }
 ```
 
+## Verification
+
+1. Restart your MCP client
+2. Verify server appears in available servers  
+3. Test with a simple command
+
+## Troubleshooting
+
+**Installation fails:** Check internet connection, verify package name `mcp-windbg`
+
+**Server not appearing:** Restart client, check logs, try manual installation
+
 ## Next Steps
 
-- [Configure your setup](Installation-Configuration)
-- [Test your installation](Getting-Started)
+- [Configuration](Installation-Configuration)
+- [Getting Started](Getting-Started)
 - [Troubleshooting](Troubleshooting)
