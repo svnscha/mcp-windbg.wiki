@@ -34,13 +34,13 @@ The easiest way to install for most users.
 ### Step 1: Install the Package
 
 ```bash
-pip install mcp-server-windbg
+pip install mcp-windbg
 ```
 
 ### Step 2: Verify Installation
 
 ```bash
-python -m mcp_server_windbg --help
+python -m mcp_windbg --help
 ```
 
 You should see the help output with available command-line options.
@@ -52,10 +52,10 @@ Create a `.vscode/mcp.json` file in your workspace:
 ```json
 {
     "servers": {
-        "mcp_server_windbg": {
+        "mcp_windbg": {
             "type": "stdio",
             "command": "python",
-            "args": ["-m", "mcp_server_windbg"],
+            "args": ["-m", "mcp_windbg"],
             "env": {
                 "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
             }
@@ -111,10 +111,10 @@ Create a `.vscode/mcp.json` file in your workspace:
 ```json
 {
     "servers": {
-        "mcp_server_windbg": {
+        "mcp_windbg": {
             "type": "stdio",
             "command": "${workspaceFolder}/.venv/Scripts/python",
-            "args": ["-m", "mcp_server_windbg"],
+            "args": ["-m", "mcp_windbg"],
             "env": {
                 "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
             }
@@ -141,7 +141,7 @@ For proper crash analysis, configure your symbol path. You can do this in severa
 #### Option 2: Command Line Argument
 ```json
 "args": [
-    "-m", "mcp_server_windbg",
+    "-m", "mcp_windbg",
     "--symbols-path", "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
 ]
 ```
@@ -155,7 +155,7 @@ If CDB is not in your PATH, specify the custom path:
 
 ```json
 "args": [
-    "-m", "mcp_server_windbg",
+    "-m", "mcp_windbg",
     "--cdb-path", "C:\\path\\to\\cdb.exe"
 ]
 ```
@@ -166,7 +166,7 @@ Adjust the timeout for long-running commands (default: 30 seconds):
 
 ```json
 "args": [
-    "-m", "mcp_server_windbg",
+    "-m", "mcp_windbg",
     "--timeout", "60"
 ]
 ```
@@ -177,7 +177,7 @@ Enable detailed logging for troubleshooting:
 
 ```json
 "args": [
-    "-m", "mcp_server_windbg",
+    "-m", "mcp_windbg",
     "--verbose"
 ]
 ```
@@ -188,10 +188,10 @@ Enable detailed logging for troubleshooting:
 ```json
 {
     "servers": {
-        "mcp_server_windbg": {
+        "mcp_windbg": {
             "type": "stdio",
             "command": "python",
-            "args": ["-m", "mcp_server_windbg"],
+            "args": ["-m", "mcp_windbg"],
             "env": {
                 "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
             }
@@ -204,11 +204,11 @@ Enable detailed logging for troubleshooting:
 ```json
 {
     "servers": {
-        "mcp_server_windbg": {
+        "mcp_windbg": {
             "type": "stdio",
             "command": "python",
             "args": [
-                "-m", "mcp_server_windbg",
+                "-m", "mcp_windbg",
                 "--cdb-path", "C:\\Program Files (x86)\\Windows Kits\\10\\Debuggers\\x64\\cdb.exe",
                 "--timeout", "60",
                 "--verbose"
@@ -225,11 +225,11 @@ Enable detailed logging for troubleshooting:
 ```json
 {
     "servers": {
-        "mcp_server_windbg": {
+        "mcp_windbg": {
             "type": "stdio",
             "command": "${workspaceFolder}/.venv/Scripts/python",
             "args": [
-                "-m", "mcp_server_windbg",
+                "-m", "mcp_windbg",
                 "--verbose"
             ],
             "env": {

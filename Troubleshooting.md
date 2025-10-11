@@ -24,9 +24,9 @@ Common issues and solutions when using the MCP Server for WinDBG.
    ```json
    {
        "servers": {
-           "mcp_server_windbg": {
+           "mcp_windbg": {
                "args": [
-                   "-m", "mcp_server_windbg",
+                   "-m", "mcp_windbg",
                    "--cdb-path", "C:\\Program Files (x86)\\Windows Kits\\10\\Debuggers\\x64\\cdb.exe"
                ]
            }
@@ -41,19 +41,19 @@ Common issues and solutions when using the MCP Server for WinDBG.
 
 ### Python Module Not Found
 
-**Problem**: `No module named 'mcp_server_windbg'` error.
+**Problem**: `No module named 'mcp_windbg'` error.
 
 **Solutions**:
 
 1. **Verify Installation**:
    ```bash
-   pip list | findstr mcp-server-windbg
+   pip list | findstr mcp-windbg
    ```
 
 2. **Reinstall Package**:
    ```bash
-   pip uninstall mcp-server-windbg
-   pip install mcp-server-windbg
+   pip uninstall mcp-windbg
+   pip install mcp-windbg
    ```
 
 3. **Check Python Path in Configuration**:
@@ -70,7 +70,7 @@ Common issues and solutions when using the MCP Server for WinDBG.
    ```json
    {
        "servers": {
-           "mcp_server_windbg": {
+           "mcp_windbg": {
                "command": "${workspaceFolder}/.venv/Scripts/python"
            }
        }
@@ -80,7 +80,7 @@ Common issues and solutions when using the MCP Server for WinDBG.
 2. **Activate Virtual Environment**:
    ```bash
    .\.venv\Scripts\activate
-   pip install mcp-server-windbg
+   pip install mcp-windbg
    ```
 
 ## Configuration Issues
@@ -119,7 +119,7 @@ Common issues and solutions when using the MCP Server for WinDBG.
    ```json
    {
        "servers": {
-           "mcp_server_windbg": {
+           "mcp_windbg": {
                "env": {
                    "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
                }
@@ -130,7 +130,7 @@ Common issues and solutions when using the MCP Server for WinDBG.
 
 2. **Test Symbol Loading**:
    ```bash
-   python -m mcp_server_windbg --symbols-path "SRV*C:\Symbols*https://msdl.microsoft.com/download/symbols"
+   python -m mcp_windbg --symbols-path "SRV*C:\Symbols*https://msdl.microsoft.com/download/symbols"
    ```
 
 3. **Common Symbol Paths**:
@@ -162,9 +162,9 @@ Common issues and solutions when using the MCP Server for WinDBG.
    ```json
    {
        "servers": {
-           "mcp_server_windbg": {
+           "mcp_windbg": {
                "args": [
-                   "-m", "mcp_server_windbg",
+                   "-m", "mcp_windbg",
                    "--timeout", "120"
                ]
            }
@@ -331,9 +331,9 @@ Add verbose flag to see detailed information:
 ```json
 {
     "servers": {
-        "mcp_server_windbg": {
+        "mcp_windbg": {
             "args": [
-                "-m", "mcp_server_windbg",
+                "-m", "mcp_windbg",
                 "--verbose"
             ]
         }
@@ -347,10 +347,10 @@ Test the server outside of VS Code:
 
 ```bash
 # Start server manually
-python -m mcp_server_windbg --verbose
+python -m mcp_windbg --verbose
 
 # Test with sample input
-echo '{"method": "list_windbg_dumps", "params": {"directory_path": "C:\\dumps"}}' | python -m mcp_server_windbg
+echo '{"method": "list_windbg_dumps", "params": {"directory_path": "C:\\dumps"}}' | python -m mcp_windbg
 ```
 
 ### Check Dependencies
@@ -415,5 +415,5 @@ telnet target-ip port-number
 python -m json.tool .vscode/mcp.json
 
 # Test server startup
-python -m mcp_server_windbg --help
+python -m mcp_windbg --help
 ```

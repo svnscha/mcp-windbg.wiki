@@ -20,10 +20,10 @@ The MCP Server for WinDBG can be used with any MCP-compatible client. The most c
 ```json
 {
     "servers": {
-        "mcp_server_windbg": {
+        "mcp_windbg": {
             "type": "stdio",
             "command": "python",
-            "args": ["-m", "mcp_server_windbg"],
+            "args": ["-m", "mcp_windbg"],
             "env": {
                 "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
             }
@@ -92,13 +92,13 @@ The power of this tool comes from natural language interaction:
 If you need to run the server outside of VS Code integration:
 
 ```bash
-python -m mcp_server_windbg
+python -m mcp_windbg
 ```
 
 ### Command Line Options
 
 ```bash
-python -m mcp_server_windbg [options]
+python -m mcp_windbg [options]
 ```
 
 Available options:
@@ -113,7 +113,7 @@ Available options:
 ### Example with Options
 
 ```bash
-python -m mcp_server_windbg --cdb-path "C:\WinDbg\cdb.exe" --timeout 60 --verbose
+python -m mcp_windbg --cdb-path "C:\WinDbg\cdb.exe" --timeout 60 --verbose
 ```
 
 ## Integration with Other MCP Clients
@@ -130,7 +130,7 @@ If using Claude Desktop with MCP support:
 For custom implementations, connect via stdio to:
 
 ```bash
-python -m mcp_server_windbg
+python -m mcp_windbg
 ```
 
 The server implements the standard MCP protocol.

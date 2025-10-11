@@ -20,7 +20,7 @@ Make sure you have [Debugging Tools for Windows](https://developer.microsoft.com
 ### 2. Install the Server
 
 ```bash
-pip install mcp-server-windbg
+pip install mcp-windbg
 ```
 
 ### 3. Configure VS Code
@@ -30,10 +30,10 @@ Create `.vscode/mcp.json` in your workspace:
 ```json
 {
     "servers": {
-        "mcp_server_windbg": {
+        "mcp_windbg": {
             "type": "stdio",
             "command": "python",
-            "args": ["-m", "mcp_server_windbg"],
+            "args": ["-m", "mcp_windbg"],
             "env": {
                 "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
             }
