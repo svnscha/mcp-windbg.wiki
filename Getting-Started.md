@@ -4,7 +4,7 @@ Welcome! This guide will get you up and running with the MCP Server for WinDBG i
 
 ## Quick Start Checklist
 
-- [ ] **Prerequisites**: Windows with Debugging Tools for Windows installed
+- [ ] **Prerequisites**: Windows with WinDbg (Microsoft Store) or Debugging Tools for Windows installed
 - [ ] **Python**: Python 3.10 or higher
 - [ ] **LLM Client**: VS Code with Copilot (recommended) or another MCP-compatible client
 - [ ] **Installation**: Install via pip, MCP registry, or from source
@@ -15,7 +15,15 @@ Welcome! This guide will get you up and running with the MCP Server for WinDBG i
 
 ### 1. Install Prerequisites
 
-Make sure you have [Debugging Tools for Windows](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) installed (part of Windows SDK).
+You need WinDbg/CDB for crash dump analysis. Choose one of these options:
+
+**Option A: WinDbg from Microsoft Store (Recommended)**
+```powershell
+winget install 9PGJGD53TN86 --accept-source-agreements --accept-package-agreements
+```
+
+**Option B: Debugging Tools for Windows (Traditional)**
+Install the [Debugging Tools for Windows](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) (part of Windows SDK).
 
 ### 2. Install the Server
 
