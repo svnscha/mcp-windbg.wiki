@@ -1,8 +1,12 @@
 # Installation from Source
 
-For developers or latest features.
+**Note:** This page has been reorganized. Please see the new structure:
 
-## Install
+## For VS Code Users
+
+See **[Use in VS Code - Install from Source](Use-in-VS-Code#install-from-source)** for complete source installation and development setup instructions.
+
+## Quick Install
 
 ```bash
 git clone https://github.com/svnscha/mcp-windbg.git
@@ -12,34 +16,8 @@ python -m venv .venv
 pip install -e .
 ```
 
-## VS Code Setup
-
-Create `.vscode/mcp.json`:
-
-```json
-{
-    "servers": {
-        "mcp_windbg": {
-            "type": "stdio",
-            "command": "${workspaceFolder}/.venv/Scripts/python",
-            "args": ["-m", "mcp_windbg"],
-            "env": {
-                "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
-            }
-        }
-    }
-}
-```
-
-## Development
-
-**Tests:** `pip install -e ".[test]"` then `python -m pytest src/mcp_windbg/tests/ -v`
-
-**Build:** `python -m build`
-
-**Verbose logging:** Add `--verbose` to args in `mcp.json`
-
 ## Next Steps
 
-- [Configuration](Installation-Configuration)
-- [Getting Started](Getting-Started)
+- [Use in VS Code](Use-in-VS-Code) - Complete VS Code setup and development guide
+- [Use in Copilot CLI](Use-in-Copilot-CLI) - For Claude Desktop and other MCP clients
+- [Installation Overview](Installation) - Choose your installation method

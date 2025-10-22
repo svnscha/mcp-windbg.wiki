@@ -1,10 +1,19 @@
 # Installation from MCP Registry
 
-For MCP clients that support registry installation.
+**Note:** This page has been reorganized. Please see the new structure:
+
+## For Claude Desktop Users
+
+See **[Use in Claude Desktop](Use-in-Claude-Desktop)** for uvx-based installation (recommended) or MCP registry installation.
+
+## For Other MCP Clients
+
+See **[Use in Copilot CLI - Install from MCP Registry](Use-in-Copilot-CLI#install-from-mcp-registry)** for MCP registry installation in other clients.
 
 ## Supported Clients
 
 - Claude Desktop 
+- Other MCP-compatible clients
 - Check your client's documentation for MCP registry support
 
 ## Installation 
@@ -15,22 +24,38 @@ Add to your client configuration:
 {
     "mcpServers": {
         "mcp-windbg": {
-            "registry": "mcp-windbg"
+            "registry": "mcp-windbg",
+            "env": {
+                "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
+            }
         }
     }
 }
 ```
 
-Or use your client's UI for registry installation.
+Or use your client's UI for registry installation if available.
 
-## Configuration
+## Configuration Options
 
-You may need to configure symbol paths:
+**Custom symbol paths:**
+```json
+{
+    "mcpServers": {
+        "mcp-windbg": {
+            "registry": "mcp-windbg",
+            "env": {
+                "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols;C:\\MyProject\\Symbols"
+            }
+        }
+    }
+}
+```
 
+**Multiple symbol servers:**
 ```json
 {
     "env": {
-        "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
+        "_NT_SYMBOL_PATH": "SRV*C:\\LocalSymbols*http://internal-server;SRV*C:\\PublicSymbols*https://msdl.microsoft.com/download/symbols"
     }
 }
 ```
@@ -39,16 +64,28 @@ You may need to configure symbol paths:
 
 1. Restart your MCP client
 2. Verify server appears in available servers  
-3. Test with a simple command
+3. Test with: "List available crash dumps"
+4. Try: "Analyze crash dump at C:\\dumps\\crash.dmp"
 
 ## Troubleshooting
 
-**Installation fails:** Check internet connection, verify package name `mcp-windbg`
+**Installation fails:** 
+- Check internet connection
+- Verify package name is exactly `mcp-windbg`
+- Try manual pip installation: `pip install mcp-windbg`
 
-**Server not appearing:** Restart client, check logs, try manual installation
+**Server not appearing:** 
+- Restart client completely
+- Check client logs for errors
+- Verify JSON configuration syntax
+
+**Symbol loading fails:**
+- Check `_NT_SYMBOL_PATH` format
+- Ensure network access to Microsoft symbol servers
+- Test with: `set _NT_SYMBOL_PATH=SRV*C:\Symbols*https://msdl.microsoft.com/download/symbols`
 
 ## Next Steps
 
-- [Configuration](Installation-Configuration)
 - [Getting Started](Getting-Started)
+- [Usage Examples](Usage)
 - [Troubleshooting](Troubleshooting)

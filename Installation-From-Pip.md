@@ -1,44 +1,19 @@
-# Installation from pip
+# Installation from Pip
 
-## Install
+**Note:** This page has been reorganized. Please see the new structure:
+
+## For VS Code Users
+
+See **[Use in VS Code - Install from Pip](Use-in-VS-Code#install-from-pip)** for complete VS Code installation instructions.
+
+## Quick Install
 
 ```bash
 pip install mcp-windbg
 ```
 
-## Verify
-
-```bash
-python -m mcp_windbg --help
-```
-
-## VS Code Setup
-
-Create `.vscode/mcp.json` in your workspace:
-
-```json
-{
-    "servers": {
-        "mcp_windbg": {
-            "type": "stdio",
-            "command": "python",
-            "args": ["-m", "mcp_windbg"],
-            "env": {
-                "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
-            }
-        }
-    }
-}
-```
-
-## Troubleshooting
-
-**pip install fails:** Upgrade pip with `python -m pip install --upgrade pip`
-
-**Command not found:** Ensure Python is in PATH
-
 ## Next Steps
 
-- [Configuration Guide](Installation-Configuration)
-- [Getting Started](Getting-Started)  
-- [Troubleshooting](Troubleshooting)
+- [Use in VS Code](Use-in-VS-Code) - Complete VS Code setup
+- [Use in Copilot CLI](Use-in-Copilot-CLI) - For Claude Desktop and other MCP clients
+- [Installation Overview](Installation) - Choose your installation method
