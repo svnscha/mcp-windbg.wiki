@@ -9,7 +9,7 @@ This tool enables AI models to execute WinDbg commands for crash analysis and li
 ## Documentation
 
 - **[Getting Started](Getting-Started)** - Quick setup guide
-- **[Installation](Installation)** - Install via pip, MCP registry, or source
+- **[Installation](Installation)** - Choose your client and install with uvx
 - **[Usage](Usage)** - VS Code integration and examples  
 - **[Tools](Tools)** - Command reference
 - **[Troubleshooting](Troubleshooting)** - Common issues and fixes

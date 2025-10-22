@@ -4,30 +4,20 @@
 
 Before installing mcp-windbg, ensure you have the required dependencies:
 
-**[See Prerequisites Guide](Installation-Prerequisites)** - Covers Windows Debugging Tools, Python/uv installation, and client-specific setup
+**[See Prerequisites Guide](Installation-Prerequisites)** - Complete setup including Windows Debugging Tools, Python/uv installation, and client requirements.
 
-## Usage Contexts
+## Choose Your Client
 
-Choose your installation method based on how you plan to use mcp-windbg:
+Select the installation guide for your preferred client:
 
-### [Use in Claude Desktop](Use-in-Claude-Desktop)
-For Claude Desktop application
-- [Install with uvx (Recommended)](Use-in-Claude-Desktop#install-with-uvx-recommended)
-- [Install from MCP Registry](Use-in-Claude-Desktop#alternative-install-from-mcp-registry)
+### [Install in Claude Desktop](Install-in-Claude-Desktop)
+For Claude Desktop application with uvx installation.
 
-### [Use in Copilot CLI](Use-in-Copilot-CLI)
-For other MCP-compatible clients
-- [Install from MCP Registry](Use-in-Copilot-CLI#install-from-mcp-registry)
+### [Install in VS Code](Install-in-VS-Code) 
+For GitHub Copilot in Visual Studio Code with uvx or pip installation.
 
-### [Use in VS Code](Use-in-VS-Code) 
-For GitHub Copilot in Visual Studio Code
-- [Install from Pip](Use-in-VS-Code#install-from-pip)
-- [Install from Source](Use-in-VS-Code#install-from-source)
-
-## Configuration
-
-- [Basic Setup](Installation-Configuration) - Standard VS Code integration
-- [Advanced Options](Installation-Advanced-Configuration) - Custom paths and settings
+### [Install in Other Clients](Install-in-Other-Clients)
+For other MCP-compatible clients and frameworks.
 
 ## Verification
 

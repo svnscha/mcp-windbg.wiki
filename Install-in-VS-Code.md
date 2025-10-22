@@ -1,19 +1,19 @@
-# Use in VS Code
+# Install in VS Code
 
-For GitHub Copilot in Visual Studio Code with MCP support.
+Install and configure mcp-windbg for GitHub Copilot in Visual Studio Code with MCP support.
 
-### Prerequisites
+## Prerequisites
 
 **[See Prerequisites Guide](Installation-Prerequisites)** for complete setup including:
 - uv installation (recommended) or Python + pip
 - Windows Debugging Tools (WinDbg/CDB) 
 - VS Code with GitHub Copilot and MCP enabled
 
-## Install with uvx (Recommended)
+## Installation with uvx (Recommended)
 
-The fastest and most reliable way to use mcp-windbg with VS Code.
+The fastest and most reliable way to install mcp-windbg with VS Code.
 
-### VS Code Setup
+### Configuration
 
 Create `.vscode/mcp.json` in your workspace:
 
@@ -43,9 +43,9 @@ Create `.vscode/mcp.json` in your workspace:
 3. Enable "Model Context Protocol in Chat"
 4. Restart VS Code
 
-### Advanced Configuration
+## Advanced Configuration
 
-**Custom symbol paths:**
+### Custom Symbol Paths
 ```json
 {
     "servers": {
@@ -65,7 +65,7 @@ Create `.vscode/mcp.json` in your workspace:
 }
 ```
 
-**With custom CDB path:**
+### Custom CDB Path
 ```json
 {
     "servers": {
@@ -87,26 +87,14 @@ Create `.vscode/mcp.json` in your workspace:
 }
 ```
 
-## Alternative: Install from Pip
+## Alternative Installation Methods
 
-Traditional installation method using pip.
-
-### Installation
-
+### Install with Pip
 ```bash
-pip install mcp-windbg
+pip install git+https://github.com/svnscha/mcp-windbg
 ```
 
-### Verify Installation
-
-```bash
-python -m mcp_windbg --help
-```
-
-### VS Code Setup
-
-Create `.vscode/mcp.json` in your workspace:
-
+**Configuration:**
 ```json
 {
     "servers": {
@@ -122,18 +110,7 @@ Create `.vscode/mcp.json` in your workspace:
 }
 ```
 
-### Troubleshooting
-
-**pip install fails:** Upgrade pip with `python -m pip install --upgrade pip`
-
-**Command not found:** Ensure Python is in PATH
-
-## Alternative: Install from Source
-
-For developers or access to latest features.
-
-### Installation
-
+### Install from Source (Development)
 ```bash
 git clone https://github.com/svnscha/mcp-windbg.git
 cd mcp-windbg
@@ -142,10 +119,7 @@ python -m venv .venv
 pip install -e .
 ```
 
-### VS Code Setup
-
-Create `.vscode/mcp.json`:
-
+**Configuration:**
 ```json
 {
     "servers": {
@@ -161,26 +135,6 @@ Create `.vscode/mcp.json`:
 }
 ```
 
-### Development Setup
-
-**Install with test dependencies:**
-```bash
-pip install -e ".[test]"
-```
-
-**Run tests:**
-```bash
-python -m pytest src/mcp_windbg/tests/ -v
-```
-
-**Build distribution:**
-```bash
-python -m build
-```
-
-**Enable verbose logging:**
-Add `--verbose` to args in `mcp.json`
-
 ## Verification
 
 1. Restart VS Code
@@ -190,9 +144,13 @@ Add `--verbose` to args in `mcp.json`
 
 ## Troubleshooting
 
+**uvx command not found:**
+- Install uv: Follow [Prerequisites Guide](Installation-Prerequisites)
+- Use pip installation as alternative
+
 **Server not starting:**
-- Check Python path in `mcp.json`
-- Verify `mcp-windbg` is installed: `pip list | findstr mcp-windbg`
+- Check command path in `mcp.json`
+- Verify installation: `uvx --from git+https://github.com/svnscha/mcp-windbg mcp-windbg --help`
 - Check VS Code output panel for MCP errors
 
 **Symbol loading fails:**
@@ -201,14 +159,12 @@ Add `--verbose` to args in `mcp.json`
 - Check network access to symbol servers
 
 **Timeout errors:**
-- Increase `--timeout` value
+- Add `--timeout 60` to args in `mcp.json`
 - Check if crash dumps are very large
 - Verify CDB is responsive
 
 ## Next Steps
 
-- [Configuration Guide](Installation-Configuration)
-- [Advanced Configuration](Installation-Advanced-Configuration)
 - [Getting Started](Getting-Started)
+- [Usage Examples](Usage)
 - [Troubleshooting](Troubleshooting)
-- [Installation Overview](Installation)

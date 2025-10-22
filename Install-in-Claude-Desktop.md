@@ -1,19 +1,19 @@
-# Use in Claude Desktop
+# Install in Claude Desktop
 
-For Claude Desktop application with Model Context Protocol support.
+Install and configure mcp-windbg for Claude Desktop application with Model Context Protocol support.
 
 ![Claude Desktop Integration](images/claude-desktop-integration.png)
 
-## Install with uvx (Recommended)
-
-The easiest way to use mcp-windbg with Claude Desktop is using `uvx` which handles installation automatically.
-
-### Prerequisites
+## Prerequisites
 
 **[See Prerequisites Guide](Installation-Prerequisites)** for complete setup including:
 - uv installation 
 - Windows Debugging Tools (WinDbg/CDB)
 - Symbol server configuration
+
+## Installation with uvx
+
+The recommended way to install mcp-windbg with Claude Desktop using `uvx` which handles installation automatically.
 
 ### Configuration
 
@@ -55,9 +55,9 @@ Or use the environment variable:
 %APPDATA%\Claude\claude_desktop_config.json
 ```
 
-### Advanced Configuration
+## Advanced Configuration
 
-**Custom symbol paths:**
+### Custom Symbol Paths
 ```json
 {
 	"mcpServers": {
@@ -76,7 +76,7 @@ Or use the environment variable:
 }
 ```
 
-**With custom CDB path:**
+### Custom CDB Path
 ```json
 {
 	"mcpServers": {
@@ -97,7 +97,7 @@ Or use the environment variable:
 }
 ```
 
-**Enterprise configuration with proxy:**
+### Enterprise Configuration
 ```json
 {
 	"mcpServers": {
@@ -117,8 +117,6 @@ Or use the environment variable:
 }
 ```
 
-
-
 ## Verification
 
 1. Save your `claude_desktop_config.json` file
@@ -130,19 +128,19 @@ Or use the environment variable:
 ## Troubleshooting
 
 **uvx command not found:**
-- Install uv: `pip install uv` or follow [installation guide](https://docs.astral.sh/uv/getting-started/installation/)
+- Install uv: Follow [Prerequisites Guide](Installation-Prerequisites)
 - Ensure uv is in your PATH
 
 **Server not appearing:**
 - Restart Claude Desktop completely
 - Check Claude Desktop logs for errors
 - Verify JSON syntax in `claude_desktop_config.json`
-- Try manual installation: `uvx --from git+https://github.com/svnscha/mcp-windbg mcp-windbg --help`
+- Test manual installation: `uvx --from git+https://github.com/svnscha/mcp-windbg mcp-windbg --help`
 
 **Symbol loading fails:**
 - Check `_NT_SYMBOL_PATH` format
 - Ensure network access to Microsoft symbol servers
-- Test symbol path manually: `set _NT_SYMBOL_PATH=...` then run `cdb.exe`
+- Test symbol path: `set _NT_SYMBOL_PATH=...` then run `cdb.exe`
 
 **Connection errors:**
 - Verify WinDbg/CDB is installed and accessible
@@ -159,4 +157,3 @@ For more information about connecting local MCP servers to Claude Desktop, see:
 - [Getting Started](Getting-Started)
 - [Usage Examples](Usage)
 - [Troubleshooting](Troubleshooting)
-- [Installation Overview](Installation)

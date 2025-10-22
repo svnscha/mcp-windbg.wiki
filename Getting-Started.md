@@ -4,30 +4,56 @@ Get up and running in 5 minutes.
 
 ## Requirements
 
-- Windows with WinDbg or Debugging Tools for Windows
-- Python 3.10+
-- VS Code with GitHub Copilot
+**[See Prerequisites Guide](Installation-Prerequisites)** for complete setup including:
+- Windows Debugging Tools (WinDbg/CDB)
+- uv installation (recommended) or Python 3.10+
+- VS Code with GitHub Copilot and MCP enabled
 
 ## Quick Setup
 
-### 1. Install WinDbg
+### 1. Install Prerequisites
 
-```powershell
-winget install 9PGJGD53TN86 --accept-source-agreements --accept-package-agreements
-```
-
-Or install [Debugging Tools for Windows](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) from the Windows SDK.
+Follow the **[Prerequisites Guide](Installation-Prerequisites)** to install:
+- Windows Debugging Tools (WinDbg/CDB)
+- uv (recommended) or Python 3.10+
 
 ### 2. Install the Server
 
+**With uvx (Recommended):**
 ```bash
-pip install mcp-windbg
+uvx --from git+https://github.com/svnscha/mcp-windbg mcp-windbg --help
+```
+
+**Alternative with pip:**
+```bash
+pip install git+https://github.com/svnscha/mcp-windbg
 ```
 
 ### 3. Configure VS Code
 
 Create `.vscode/mcp.json` in your workspace:
 
+**For uvx installation:**
+```json
+{
+    "servers": {
+        "mcp_windbg": {
+            "type": "stdio",
+            "command": "uvx",
+            "args": [
+                "--from",
+                "git+https://github.com/svnscha/mcp-windbg",
+                "mcp-windbg"
+            ],
+            "env": {
+                "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
+            }
+        }
+    }
+}
+```
+
+**For pip installation:**
 ```json
 {
     "servers": {

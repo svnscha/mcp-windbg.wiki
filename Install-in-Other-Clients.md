@@ -1,10 +1,10 @@
-# Use in Other MCP Clients
+# Install in Other MCP Clients
 
-For other MCP-compatible clients and tools that support the Model Context Protocol (excluding Claude Desktop and VS Code, which have their own dedicated pages).
+Install and configure mcp-windbg for other MCP-compatible clients and tools that support the Model Context Protocol.
 
 ![Copilot CLI Integration](images/copilot-cli-integration.png)
 
-### Prerequisites
+## Prerequisites
 
 **[See Prerequisites Guide](Installation-Prerequisites)** for complete setup including:
 - Windows Debugging Tools (WinDbg/CDB)
@@ -21,7 +21,7 @@ The recommended way to install mcp-windbg for most MCP clients.
 - Other MCP-compatible frameworks and tools
 - Command-line MCP clients
 
-**Note:** For specific clients, see [Use in Claude Desktop](Use-in-Claude-Desktop) or [Use in VS Code](Use-in-VS-Code).
+**Note:** For specific clients, see [Install in Claude Desktop](Install-in-Claude-Desktop) or [Install in VS Code](Install-in-VS-Code).
 
 ### Configuration 
 
@@ -45,16 +45,17 @@ Add to your client configuration (exact format depends on your client):
 }
 ```
 
-### Alternative: Direct Python Installation
+## Alternative Installation Methods
 
-If your client doesn't support uvx, install directly:
+### Direct Python Installation
+
+If your client doesn't support uvx:
 
 ```bash
 pip install git+https://github.com/svnscha/mcp-windbg
 ```
 
-Then configure:
-
+**Configuration:**
 ```json
 {
     "mcpServers": {
@@ -69,9 +70,9 @@ Then configure:
 }
 ```
 
-### Configuration Options
+## Advanced Configuration
 
-**Custom symbol paths:**
+### Custom Symbol Paths
 ```json
 {
     "env": {
@@ -80,7 +81,7 @@ Then configure:
 }
 ```
 
-**Enterprise with proxy:**
+### Enterprise Configuration
 ```json
 {
     "env": {
@@ -90,13 +91,13 @@ Then configure:
 }
 ```
 
-### Verification
+## Verification
 
 1. Restart your MCP client
 2. Test with: "List available crash dumps"
 3. Try: "Analyze crash dump at C:\\dumps\\crash.dmp"
 
-### Troubleshooting
+## Troubleshooting
 
 **uvx command not found:**
 - Install uv: Follow [Prerequisites Guide](Installation-Prerequisites)
@@ -117,4 +118,3 @@ Then configure:
 - [Getting Started](Getting-Started)
 - [Usage Examples](Usage)
 - [Troubleshooting](Troubleshooting)
-- [Installation Overview](Installation)
