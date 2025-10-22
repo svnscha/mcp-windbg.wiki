@@ -10,13 +10,14 @@ Before installing mcp-windbg, ensure you have the required dependencies:
 
 Select the installation guide for your preferred client:
 
-### [Install in Claude Desktop](Install-in-Claude-Desktop)
-For Claude Desktop application with uvx installation.
-
 ### [Install in VS Code](Install-in-VS-Code) 
 For GitHub Copilot in Visual Studio Code with uvx or pip installation.
 
-### [Install in Other Clients](Install-in-Other-Clients)
+### [Install in Claude Desktop](Install-in-Claude-Desktop)
+For Claude Desktop application with uvx installation.
+
+
+### [Install in GitHub Copilot CLI](Install-in-GitHub-Copilot-CLI)
 For other MCP-compatible clients and frameworks.
 
 ## Verification

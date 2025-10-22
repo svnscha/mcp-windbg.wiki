@@ -97,26 +97,6 @@ Or use the environment variable:
 }
 ```
 
-### Enterprise Configuration
-```json
-{
-	"mcpServers": {
-		"mcp-windbg": {
-			"command": "uvx",
-			"args": [
-				"--from",
-				"git+https://github.com/svnscha/mcp-windbg",
-				"mcp-windbg"
-			],
-			"env": {
-				"_NT_SYMBOL_PATH": "SRV*C:\\LocalSymbols*http://internal-server;SRV*C:\\PublicSymbols*https://msdl.microsoft.com/download/symbols",
-				"HTTP_PROXY": "http://proxy.company.com:8080"
-			}
-		}
-	}
-}
-```
-
 ## Verification
 
 1. Save your `claude_desktop_config.json` file
