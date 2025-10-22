@@ -4,7 +4,7 @@
 
 Before installing mcp-windbg, ensure you have the required dependencies:
 
-**📋 [See Prerequisites Guide](Installation-Prerequisites)** - Covers Windows Debugging Tools, Python/uv installation, and client-specific setup
+**[See Prerequisites Guide](Installation-Prerequisites)** - Covers Windows Debugging Tools, Python/uv installation, and client-specific setup
 
 ## Usage Contexts
 

@@ -1,37 +1,42 @@
-# Use in Copilot CLI
+# Use in Other MCP Clients
 
-For MCP-compatible clients that support the Model Context Protocol (excluding Claude Desktop, which has its own [dedicated page](Use-in-Claude-Desktop)).
+For other MCP-compatible clients and tools that support the Model Context Protocol (excluding Claude Desktop and VS Code, which have their own dedicated pages).
 
 ![Copilot CLI Integration](images/copilot-cli-integration.png)
 
 ### Prerequisites
 
-**📋 [See Prerequisites Guide](Installation-Prerequisites)** for complete setup including:
+**[See Prerequisites Guide](Installation-Prerequisites)** for complete setup including:
 - Windows Debugging Tools (WinDbg/CDB)
-- MCP client installation and configuration
+- Python and uv installation
 - Symbol server setup
 
-## Install from MCP Registry
+## Installation with uvx
 
-The easiest way to install mcp-windbg in MCP clients that support registry installation.
+The recommended way to install mcp-windbg for most MCP clients.
 
 ### Supported Clients
 
-- Other MCP-compatible clients and frameworks
 - Custom MCP client implementations
-- Check your client's documentation for MCP registry support
+- Other MCP-compatible frameworks and tools
+- Command-line MCP clients
 
-**Note:** For Claude Desktop specifically, see [Use in Claude Desktop](Use-in-Claude-Desktop) for uvx-based installation.
+**Note:** For specific clients, see [Use in Claude Desktop](Use-in-Claude-Desktop) or [Use in VS Code](Use-in-VS-Code).
 
-### Installation 
+### Configuration 
 
-Add to your client configuration:
+Add to your client configuration (exact format depends on your client):
 
 ```json
 {
     "mcpServers": {
         "mcp-windbg": {
-            "registry": "mcp-windbg",
+            "command": "uvx",
+            "args": [
+                "--from",
+                "git+https://github.com/svnscha/mcp-windbg",
+                "mcp-windbg"
+            ],
             "env": {
                 "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
             }
@@ -40,29 +45,37 @@ Add to your client configuration:
 }
 ```
 
-Or use your client's UI for registry installation if available.
+### Alternative: Direct Python Installation
 
-### Configuration Options
+If your client doesn't support uvx, install directly:
 
-**Custom symbol paths:**
+```bash
+pip install git+https://github.com/svnscha/mcp-windbg
+```
+
+Then configure:
+
 ```json
 {
     "mcpServers": {
         "mcp-windbg": {
-            "registry": "mcp-windbg",
+            "command": "python",
+            "args": ["-m", "mcp_windbg"],
             "env": {
-                "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols;C:\\MyProject\\Symbols"
+                "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
             }
         }
     }
 }
 ```
 
-**Multiple symbol servers:**
+### Configuration Options
+
+**Custom symbol paths:**
 ```json
 {
     "env": {
-        "_NT_SYMBOL_PATH": "SRV*C:\\LocalSymbols*http://internal-server;SRV*C:\\PublicSymbols*https://msdl.microsoft.com/download/symbols"
+        "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols;C:\\MyProject\\Symbols"
     }
 }
 ```
@@ -70,14 +83,9 @@ Or use your client's UI for registry installation if available.
 **Enterprise with proxy:**
 ```json
 {
-    "mcpServers": {
-        "mcp-windbg": {
-            "registry": "mcp-windbg",
-            "env": {
-                "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*http://internal-server;SRV*C:\\PublicSymbols*https://msdl.microsoft.com/download/symbols",
-                "HTTP_PROXY": "http://proxy.company.com:8080"
-            }
-        }
+    "env": {
+        "_NT_SYMBOL_PATH": "SRV*C:\\Symbols*http://internal-server;SRV*C:\\PublicSymbols*https://msdl.microsoft.com/download/symbols",
+        "HTTP_PROXY": "http://proxy.company.com:8080"
     }
 }
 ```
@@ -85,21 +93,19 @@ Or use your client's UI for registry installation if available.
 ### Verification
 
 1. Restart your MCP client
-2. Verify server appears in available servers  
-3. Test with: "List available crash dumps"
-4. Try: "Analyze crash dump at C:\\dumps\\crash.dmp"
+2. Test with: "List available crash dumps"
+3. Try: "Analyze crash dump at C:\\dumps\\crash.dmp"
 
 ### Troubleshooting
 
-**Installation fails:** 
-- Check internet connection
-- Verify package name is exactly `mcp-windbg`
-- Try manual pip installation: `pip install mcp-windbg`
+**uvx command not found:**
+- Install uv: Follow [Prerequisites Guide](Installation-Prerequisites)
+- Use direct Python installation as alternative
 
-**Server not appearing:** 
-- Restart client completely
+**Server not starting:** 
 - Check client logs for errors
 - Verify JSON configuration syntax
+- Test manual installation: `uvx --from git+https://github.com/svnscha/mcp-windbg mcp-windbg --help`
 
 **Symbol loading fails:**
 - Check `_NT_SYMBOL_PATH` format

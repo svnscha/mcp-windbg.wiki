@@ -4,7 +4,7 @@ For GitHub Copilot in Visual Studio Code with MCP support.
 
 ### Prerequisites
 
-**📋 [See Prerequisites Guide](Installation-Prerequisites)** for complete setup including:
+**[See Prerequisites Guide](Installation-Prerequisites)** for complete setup including:
 - uv installation (recommended) or Python + pip
 - Windows Debugging Tools (WinDbg/CDB) 
 - VS Code with GitHub Copilot and MCP enabled

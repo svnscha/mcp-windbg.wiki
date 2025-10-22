@@ -16,8 +16,8 @@ This tool enables AI models to execute WinDbg commands for crash analysis and li
 
 ## Quick Start
 
-1. Install: `pip install mcp-windbg`
-2. Configure VS Code: Create `.vscode/mcp.json` 
+1. Install: `uvx --from git+https://github.com/svnscha/mcp-windbg mcp-windbg`
+2. Configure VS Code: Create `.vscode/mcp.json` with uvx command
 3. Enable MCP in Copilot
 4. Ask: "Analyze the crash dump at C:\path\to\dump.dmp"
 

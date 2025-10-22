@@ -10,7 +10,7 @@ The easiest way to use mcp-windbg with Claude Desktop is using `uvx` which handl
 
 ### Prerequisites
 
-**📋 [See Prerequisites Guide](Installation-Prerequisites)** for complete setup including:
+**[See Prerequisites Guide](Installation-Prerequisites)** for complete setup including:
 - uv installation 
 - Windows Debugging Tools (WinDbg/CDB)
 - Symbol server configuration
@@ -117,22 +117,7 @@ Or use the environment variable:
 }
 ```
 
-## Alternative: Install from MCP Registry
 
-Some versions of Claude Desktop may support registry installation:
-
-```json
-{
-	"mcpServers": {
-		"mcp-windbg": {
-			"registry": "mcp-windbg",
-			"env": {
-				"_NT_SYMBOL_PATH": "SRV*C:\\Symbols*https://msdl.microsoft.com/download/symbols"
-			}
-		}
-	}
-}
-```
 
 ## Verification
 
