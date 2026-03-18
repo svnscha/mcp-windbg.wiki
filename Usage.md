@@ -21,6 +21,7 @@ See [Configuration Guide](Installation-Configuration) for details.
 
 ### Remote Debugging  
 - "Connect to tcp:Port=5005,Server=192.168.0.100"
+- "Send CTRL+BREAK to interrupt the running target and inspect its state"
 - "Show current thread state and check for deadlocks"
 - "Check timing issues with `!runaway` and `!threads`"
 - "Show all threads with `~*k` and identify hangs"
@@ -52,9 +53,10 @@ Works with Claude Desktop and any MCP-compatible client via stdio.
 
 ### Remote Debugging
 1. "Connect to tcp:Port=5005,Server=192.168.0.100"
-2. "Show current state - registers, stack, threads"
-3. "List all threads, identify suspicious ones"
-4. "Examine heap for corruption patterns"
+2. "If the target is still running, send CTRL+BREAK so we can inspect it safely"
+3. "Show current state - registers, stack, threads"
+4. "List all threads, identify suspicious ones"
+5. "Examine heap for corruption patterns"
 
 ## Best Practices
 

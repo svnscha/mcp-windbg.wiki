@@ -10,6 +10,7 @@
 | [open_windbg_remote](#open_windbg_remote) | Connect to remote debugging |
 | [close_windbg_remote](#close_windbg_remote) | Close remote sessions |
 | [run_windbg_cmd](#run_windbg_cmd) | Execute WinDbg commands |
+| [send_ctrl_break](#send_ctrl_break) | Break into a running target |
 
 ---
 
@@ -88,6 +89,22 @@
 
 ---
 
+## send_ctrl_break
+
+**Purpose:** Break into an active WinDbg/CDB session  
+**Parameters:** either `dump_path` or `connection_string`
+
+**Examples:**
+- "Send CTRL+BREAK to tcp:Port=5005,Server=192.168.0.100"
+- "Interrupt the current live debugging session so we can inspect threads"
+
+**Typical use cases:**
+- Break into a running target before inspecting its state
+- Interrupt a hung process during remote debugging
+- Pause execution before running `k`, `~*k`, `!runaway`, or register inspection
+
+---
+
 ## Examples
 
 ### Crash Dump Analysis
@@ -101,6 +118,7 @@
 ### Remote Debugging
 ```
 "Execute '!runaway' to see thread CPU usage"
+"Send CTRL+BREAK, then run '~*k' to inspect all thread stacks"
 "Run '~*k' to see all thread states"
 "Execute 'bp MyFunction' followed by 'g'"
 "Run '!locks' to check synchronization objects"

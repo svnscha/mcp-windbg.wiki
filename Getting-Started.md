@@ -85,6 +85,7 @@ Open Copilot Chat and ask:
 - "Analyze this crash dump and tell me what caused it"
 - "Show me the call stack with `k` command"
 - "Connect to tcp:Port=5005,Server=192.168.0.100"
+- "Break into the live target with CTRL+BREAK, then show all thread stacks"
 - "List all crash dumps in C:\dumps\"
 
 ## Next Steps
